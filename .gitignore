@@ -1,0 +1,12 @@
+/data/logs/testiiing/
+
+.venv/
+.runtime/
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+out-training/
+out-img/jupyter_runs/
+out-img/notebook_evaluation/
