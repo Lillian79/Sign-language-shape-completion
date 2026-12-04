@@ -1,3 +1,43 @@
+# Sign Language Recognition with Landmark Shape Completion
+
+This WLASL100 experiment uses a small model to fill in missing MediaPipe landmark coordinates before SiLT predicts the sign. It compares baseline SiLT and SiLT trained with 20% landmark masking, both with and without completion. Each test condition uses the same 258 clips.
+
+## Run in JupyterLab
+
+Open [the shape-completion notebook](20_test_WLASL100_shape_completion.ipynb) from the project root. Select **Python 3 (SignLanguage Project)**, leave `train_new_completion = False`, and run all cells. The four test sets and three saved models are included. The optional training cells require the WLASL100 MediaPipe training and validation CSVs in `inputs/WLASL100/MediaPipe_data/x-y/`.
+
+For a fresh Windows environment with Python 3.9 installed, run these commands from the project root.
+
+```powershell
+py -3.9 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --index-url https://download.pytorch.org/whl/cpu torch==1.13.1 torchvision==0.14.1
+.\.venv\Scripts\python.exe -m pip install -r requirements_models.txt jupyterlab ipykernel
+.\.venv\Scripts\python.exe -m ipykernel install --user --name signlanguage-project --display-name "Python 3 (SignLanguage Project)"
+.\.venv\Scripts\python.exe -m jupyterlab
+```
+
+## Verified top-1 test accuracy
+
+| Test set | Baseline SiLT | Baseline + completion | Mask-trained SiLT | Mask-trained + completion |
+| --- | ---: | ---: | ---: | ---: |
+| Clean | 60.08% | 60.08% | 49.22% | 49.22% |
+| 10% masked | 38.37% | 56.98% | 52.33% | 48.06% |
+| 20% masked | 27.13% | 55.04% | 50.78% | 46.90% |
+| 30% masked | 11.63% | 50.39% | 48.06% | 43.41% |
+
+The notebook skips completion on clean clips. Baseline SiLT with completion scored highest in all three masked conditions.
+
+[Accuracy chart](out-img/WLASL100_landmark_completion/accuracy_comparison.png) | [Classification metrics](out-img/WLASL100_landmark_completion/classification_metrics.csv) | [Reconstruction metrics](out-img/WLASL100_landmark_completion/reconstruction_metrics.csv)
+
+## Project notebooks
+
+- [Step 17 - Landmark masking training](17_landmark_masking_training_prep.ipynb)
+- [Step 19 - Evaluate saved SiLT models](19_test_WLASL100_model.ipynb)
+- [Step 20 - Evaluate shape completion](20_test_WLASL100_shape_completion.ipynb)
+- [Archived training notebook](Old%20Version.ipynb)
+
+---
+
 # InterpretableTransformer_SignLanguage
 Repository with the code of the paper: [Interpreting Sign Language Recognition using Transformers and MediaPipe Landmarks](https://dl.acm.org/doi/10.1145/3577190.3614143)
 
